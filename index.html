@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#154639">
+  <meta name="description" content="משחק שאלות להיכרות, מהדברים הקטנים ועד לשיחות שנשארות איתך.">
+  <title>קלפים פתוחים</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./deck.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main class="file-card">
+    <header class="oc-header file-header">
+      <h1>קלפים פתוחים</h1>
+      <p class="file-fact">משחק היכרות</p>
+      <p class="file-intro">משחק שאלות להיכרות, מהדברים הקטנים ועד לשיחות שנשארות איתך.</p>
+    </header>
+    <div class="oc-nav" role="tablist" aria-label="תצוגות">
+      <button type="button" id="play-tab" role="tab" aria-controls="play" aria-selected="true">המשחק</button>
+      <button type="button" id="deck-tab" role="tab" aria-controls="catalog" aria-selected="false" tabindex="-1">כל השאלות</button>
+    </div>
+    <section id="play" role="tabpanel" aria-labelledby="play-tab" class="oc-demo">
+      <section class="oc-table" aria-label="שולחן המשחק">
+        <div class="oc-table-head"><span>שולחן המשחק</span><span class="oc-table-index" id="depth" dir="ltr"></span></div>
+        <div class="oc-stack">
+          <div class="oc-back oc-back-a" aria-hidden="true"></div>
+          <div class="oc-back oc-back-b" aria-hidden="true"></div>
+          <article class="oc-card" id="front-card" aria-live="polite" aria-atomic="true">
+            <div class="oc-card-top"><span class="oc-dots" id="dots" aria-hidden="true"></span><span class="oc-card-id" id="card-id"></span></div>
+            <svg class="oc-orbit" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <circle cx="100" cy="100" r="33" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="100" cy="100" r="52" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="100" cy="100" r="71" stroke="currentColor" stroke-width="1.2" data-depth="2" />
+              <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.2" data-depth="3" />
+              <path d="M100 88v24M88 100h24" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="100" cy="100" r="2.8" fill="currentColor" />
+            </svg>
+            <div class="oc-question" id="question"></div>
+            <div class="oc-card-foot" id="card-count"></div>
+          </article>
+        </div>
+        <div class="oc-next">
+          <button class="file-button" type="button" id="next-card">לקלף הבא</button>
+          <button class="file-button oc-shuffle" type="button" id="shuffle-cards" aria-describedby="shuffle-feedback">לערבב את הנותרים</button>
+        </div>
+        <p class="oc-status" id="shuffle-feedback" role="status"></p>
+      </section>
+      <section class="oc-controls" aria-labelledby="depth-label">
+        <p class="oc-kicker">הקצב שלכם</p>
+        <h2 id="depth-label">עד כמה מעמיקים?</h2>
+        <p class="oc-choose-note">אפשר להחליף רמה בכל רגע.</p>
+        <div class="oc-levels" id="level-options" role="group" aria-label="רמת עומק"></div>
+        <p class="oc-rule"><strong>בלי חוקים מסובכים.</strong> בכל תור מישהו קורא את הקלף בקול. מי שרוצה עונה, ומותר גם לדלג בלי להסביר. אין צורך להקליד תשובות.</p>
+        <p class="oc-flow-note">השאלות בחפיסה לא חוזרות באותו סיבוב.</p>
+      </section>
+    </section>
+    <section id="catalog" role="tabpanel" aria-labelledby="deck-tab" class="oc-catalog" tabindex="0" hidden>
+      <p id="catalog-intro"></p>
+      <div class="oc-catalog-grid" id="questions-by-depth"></div>
+    </section>
+    <footer class="file-closing">עונים בקול. המשחק לא אוסף תשובות.</footer>
+    <noscript>צריך להפעיל JavaScript כדי לשלוף קלפים.</noscript>
+  </main>
+</body>
+</html>
